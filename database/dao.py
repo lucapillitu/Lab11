@@ -34,15 +34,6 @@ class DAO:
 
 
 
-
-
-
-
-
-
-
-
-
     @staticmethod
     def get_stazioni():
         cnx = DBConnect.get_connection()
@@ -69,7 +60,5 @@ class DAO:
             cnx.close()
 
         return stazioni
-
-
 
 

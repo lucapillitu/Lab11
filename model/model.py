@@ -2,11 +2,30 @@ import networkx as nx
 from database.dao import DAO
 
 
+
 class Model:
     def __init__(self):
         self.G = nx.Graph()
+        self.stazioni = None
+
+
+    def stazioni_popolate(self):
+        if self.stazioni is None:
+            self.stazioni = DAO.get_stazioni()#dizionario contenente oggetti stazione
+
 
     def build_graph(self, year: int):
+        self.G.clear()
+        self.stazioni_popolate()
+        tratte = DAO.get_tratte(year)#lista con tuple, nelle tuple id della tratta, unicamente se la tratta e attiva dopo year
+
+        for nodo in tratte:
+            self.G.add_edge(self.stazioni[nodo[0]],self.stazioni[nodo[1]])
+
+
+
+
+
         """
         Costruisce il grafo (self.G) delle stazioni considerando solo le tratte
         con campo `anno` <= year passato come argomento.
