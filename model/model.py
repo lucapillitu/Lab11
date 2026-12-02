@@ -17,7 +17,7 @@ class Model:
 
     def get_nodes(self):
         """
-        Restituisce la lista delle stazioni presenti nel grafo.
+        Restituisce la lista di oggetti stazione presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
         # TODO

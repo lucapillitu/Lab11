@@ -24,6 +24,12 @@ class View:
     def update(self):
         self.page.update()
 
+    def cambia_tema(self, e):
+        """ Cambia tema scuro/chiaro """
+        self.page.theme_mode = ft.ThemeMode.DARK if self.toggle_cambia_tema.value else ft.ThemeMode.LIGHT
+        self.toggle_cambia_tema.label = "Tema scuro" if self.toggle_cambia_tema.value else "Tema chiaro"
+        self.page.update()
+
     def load_interface(self):
         """ Crea e aggiunge gli elementi di UI alla pagina e la aggiorna. """
         # Intestazione
@@ -74,8 +80,4 @@ class View:
         self.page.scroll = "adaptive"
         self.page.update()
 
-    def cambia_tema(self, e):
-        """ Cambia tema scuro/chiaro """
-        self.page.theme_mode = ft.ThemeMode.DARK if self.toggle_cambia_tema.value else ft.ThemeMode.LIGHT
-        self.toggle_cambia_tema.label = "Tema scuro" if self.toggle_cambia_tema.value else "Tema chiaro"
-        self.page.update()
+
