@@ -24,16 +24,6 @@ class Model:
 
 
 
-
-
-        """
-        Costruisce il grafo (self.G) delle stazioni considerando solo le tratte
-        con campo `anno` <= year passato come argomento.
-        Quindi il grafo avrà solo i nodi che appartengono almeno ad una tratta, non tutti quelli disponibili.
-        :param year: anno limite fino al quale selezionare le tratte da includere.
-        """
-        # TODO
-
     def get_nodes(self):
         """
         Restituisce la lista di oggetti stazione presenti nel grafo.
