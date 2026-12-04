@@ -18,7 +18,7 @@ class Model:
         self.G.clear()
         self.stazioni_popolate()
         tratte = DAO.get_tratte(year)#lista con tuple, nelle tuple id della tratta, unicamente se la tratta e attiva dopo year
-
+        print(tratte)
         for nodo in tratte:
             self.G.add_edge(self.stazioni[nodo[0]],self.stazioni[nodo[1]])
 
@@ -29,7 +29,7 @@ class Model:
         Restituisce la lista di oggetti stazione presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
-        # TODO
+        return list(self.G.nodes())
 
     def get_num_neighbors(self, node):
         """
@@ -37,14 +37,14 @@ class Model:
         :param node: una stazione (cioè un nodo del grafo)
         :return: numero di vicini diretti del nodo indicato
         """
-        # TODO
+        return self.G.degree(node)
 
     def get_num_connected_components(self):
         """
         Restituisce il numero di componenti connesse del grafo.
         :return: numero di componenti connesse
         """
-        # TODO
+        return nx.number_connected_components(self.G)
 
     def get_reachable(self, start):
         """
