@@ -1,3 +1,5 @@
+from collections import deque
+
 import networkx as nx
 from database.dao import DAO
 
@@ -18,7 +20,8 @@ class Model:
         self.G.clear()
         self.stazioni_popolate()
         tratte = DAO.get_tratte(year)#lista con tuple, nelle tuple id della tratta, unicamente se la tratta e attiva dopo year
-        print(tratte)
+        #print(tratte)
+
         for nodo in tratte:
             self.G.add_edge(self.stazioni[nodo[0]],self.stazioni[nodo[1]])
 
@@ -59,8 +62,46 @@ class Model:
         a = self.get_reachable_bfs_tree(start)
         b = self.get_reachable_iterative(start)
         b = self.get_reachable_recursive(start)
-
-        return a
         """
 
-        # TODO
+        #return self.get_reachable_bfs_tree(start)
+        #return self.get_reachable_iterative(start)
+        return self.get_reachable_recursive(start)
+
+
+    def get_reachable_bfs_tree(self,start):
+        albero = nx.bfs_tree(self.G,start)
+        lista = list(albero.nodes)
+        lista.remove(start)
+        return lista
+
+
+    def get_reachable_iterative(self,start):
+        visited = set()
+        to_visit = deque([start])
+
+        while to_visit:
+            node = to_visit.popleft()
+            for neighbor in self.G.neighbors(node):
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    to_visit.append(neighbor)
+        visited.remove(start)
+        return list(visited)
+
+
+    def get_reachable_recursive(self,start):
+        visited = set()
+        self._dfs(start,visited)
+        visited.remove(start)
+        return list(visited)
+
+
+    def _dfs(self,node,visited):
+        visited.add(node)
+        for neighbor in self.G.neighbors(node):
+            if neighbor not in visited:
+                self._dfs(neighbor,visited)
+
+
+
